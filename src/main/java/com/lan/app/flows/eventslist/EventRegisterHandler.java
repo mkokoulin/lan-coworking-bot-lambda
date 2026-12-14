@@ -244,7 +244,9 @@ public class EventRegisterHandler implements StepHandler {
                 name = (first + " " + last).trim();
                 if (name.isBlank()) name = "Гость";
                 phone = g.getPhone() != null ? g.getPhone() : "";
-                telegram = (g.getTelegram() != null && !g.getTelegram().isBlank()) ? "@" + g.getTelegram() : null;
+                telegram = (g.getTelegram() != null && !g.getTelegram().isBlank())
+                    ? "@" + g.getTelegram().replaceFirst("^@+", "")
+                    : null;
             }
 
             StringBuilder msg = new StringBuilder()
